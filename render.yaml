@@ -2,7 +2,7 @@ services:
   - type: web
     name: ethiogo-api-yohannebonga
     runtime: python
-    plan: starter
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt && python manage.py migrate
     startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
@@ -28,5 +28,5 @@ databases:
   - name: ethiogo-db-yohannebonga
     databaseName: ethiogo
     user: ethiogo
-    plan: basic-256mb
+    plan: free
     postgresMajorVersion: "16"
