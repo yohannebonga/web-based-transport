@@ -12,17 +12,17 @@ Responsive React frontend and Django REST backend for the Online Public Bus Tran
 ## Start the frontend
 
 ```bash
-cd /root/OPBTMS
+cd /root/web-based-transport
 npm install
 npm run dev -- --host 0.0.0.0
 ```
 
-The frontend runs at `http://localhost:5173`.
+The frontend runs at `http://localhost:5173`. To open it from a phone on the same Wi-Fi network, use the computer's LAN IP and port `5173` (for example, `http://192.168.1.20:5173`); keep the backend running on the computer so the Vite `/api` proxy can reach it.
 
 ## Start the backend
 
 ```bash
-cd /root/OPBTMS/backend
+cd /root/web-based-transport/backend
 python3 -m venv ../.venv
 ../.venv/bin/pip install -r requirements.txt
 ../.venv/bin/python manage.py migrate

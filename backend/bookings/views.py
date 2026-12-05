@@ -2,6 +2,7 @@ import hashlib, secrets, uuid
 from datetime import timedelta
 from django.conf import settings
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from rest_framework import permissions
 from rest_framework.decorators import api_view, permission_classes
@@ -15,7 +16,9 @@ from .serializers import BookingSerializer, TicketSerializer
 class BookingViewSet(ReadOnlyModelViewSet):
     serializer_class = BookingSerializer
     def get_queryset(self):
-        return Booking.objects.filter(passenger=self.request.user).order_by("-created_at")
+        return Booking.objects.filter(passenger=self.request.user).select_related(
+            "trip__route",
+        ).order_by("-created_at")
 
 @api_view(["POST"])
 @permission_classes([permissions.IsAuthenticated])
@@ -31,7 +34,9 @@ def hold_booking(request):
     if len(seats) != len(seat_ids):
         return Response({"detail":"Invalid seat selection"}, status=400)
     for seat in seats:
-        overlap = Reservation.objects.filter(trip=trip, seat=seat, status__in=["held","confirmed"]).filter(
+        overlap = Reservation.objects.filter(trip=trip, seat=seat).filter(
+            Q(status="confirmed") | Q(status="held", held_until__gt=timezone.now())
+        ).filter(
             origin_sequence__lt=destination, destination_sequence__gt=origin).exists()
         if overlap:
             return Response({"detail":f"Seat {seat.seat_number} is unavailable"}, status=409)
