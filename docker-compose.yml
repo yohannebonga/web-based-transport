@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: opbtms
+      POSTGRES_USER: opbtms
+      POSTGRES_PASSWORD: opbtms
+    ports:
+      - "5432:5432"
+    volumes:
+      - opbtms_pg:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+volumes:
+  opbtms_pg:
