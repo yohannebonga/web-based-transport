@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || '/api'
+const API_URL = import.meta.env.VITE_API_URL || 'https://ethiogo-api-yohannebonga.onrender.com/api'
 
 async function request(path, options = {}) {
   const token = localStorage.getItem('opbtms_access')

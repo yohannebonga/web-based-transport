@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: ethiogo-api-yohannebonga
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py migrate
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ethiogo-db-yohannebonga
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: ethiogo-api-yohannebonga.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://yohannebonga.github.io
+      - key: CHAPA_SECRET_KEY
+        sync: false
+      - key: CHAPA_WEBHOOK_SECRET
+        sync: false
+
+databases:
+  - name: ethiogo-db-yohannebonga
+    databaseName: ethiogo
+    user: ethiogo
+    plan: basic-256mb
+    postgresMajorVersion: "16"
